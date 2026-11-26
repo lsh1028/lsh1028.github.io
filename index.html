@@ -6,11 +6,13 @@
     <title>SJ Company | Official Studio</title>
     <style>
         :root {
-            --primary-color: #1A237E; /* 스마트냉장고 메인 네이비 */
+            --primary-color: #1A237E;
+            --primary-hover: #121858;
             --bg-color: #F8F9FA;
             --card-bg: #FFFFFF;
             --text-main: #2C3E50;
-            --text-sub: #7F8C8D;
+            --text-sub: #64748B;
+            --border-color: #E2E8F0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -18,6 +20,7 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
+            word-break: keep-all;
         }
         .header {
             background-color: var(--primary-color);
@@ -26,10 +29,10 @@
             text-align: center;
         }
         .header h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 800; letter-spacing: 1px; }
-        .header p { font-size: 1.1rem; opacity: 0.9; }
+        .header p { font-size: 1.05rem; opacity: 0.9; }
         
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 40px auto;
             padding: 0 20px;
         }
@@ -37,7 +40,7 @@
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 24px;
-            border-bottom: 2px solid #E0E0E0;
+            border-bottom: 2px solid var(--border-color);
             padding-bottom: 10px;
         }
         
@@ -52,27 +55,71 @@
             background-color: var(--card-bg);
             border-radius: 12px;
             padding: 24px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
-            border: 1px solid #EBEBEB;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
         }
-        .app-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
-        .app-card h3 { font-size: 1.25rem; color: var(--primary-color); margin-bottom: 8px; }
-        .app-card p { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 20px; min-height: 45px; }
+        .app-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
         
-        /* 버튼 스타일 */
-        .btn {
+        .badge {
             display: inline-block;
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .badge-live { background-color: #E8EAF6; color: var(--primary-color); }
+        .badge-dev { background-color: #F1F5F9; color: #64748B; }
+
+        .app-card h3 { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 8px; }
+        .app-card p { font-size: 0.92rem; color: var(--text-sub); margin-bottom: 20px; flex-grow: 1; }
+        
+        /* 버튼 그룹 및 스타일 */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .btn-store {
+            display: block;
+            text-align: center;
             text-decoration: none;
-            color: var(--primary-color);
-            font-weight: 600;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
             font-size: 0.9rem;
-            border: 1px solid var(--primary-color);
-            padding: 8px 16px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-store:hover { background-color: var(--primary-hover); }
+        .btn-store.disabled {
+            background-color: #CBD5E1;
+            color: #64748B;
+            pointer-events: none;
+        }
+
+        .policy-links {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-sub {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.82rem;
+            border: 1px solid var(--border-color);
+            padding: 7px 10px;
             border-radius: 6px;
             transition: all 0.2s;
         }
-        .btn:hover { background-color: var(--primary-color); color: white; }
+        .btn-sub:hover { border-color: var(--primary-color); color: var(--primary-color); background-color: #F8FAFC; }
         
         .footer {
             text-align: center;
@@ -80,7 +127,10 @@
             color: var(--text-sub);
             font-size: 0.9rem;
             margin-top: 20px;
+            border-top: 1px solid var(--border-color);
         }
+        .footer a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+        .footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -90,36 +140,56 @@
         <p>일상을 혁신하고 즐거움을 만드는 소프트웨어 스튜디오</p>
     </header>
 
-    <div class="container">
+    <main class="container">
         <h2 class="section-title">Our Projects</h2>
         
         <div class="app-grid">
-            <!-- 1. 스마트냉장고 -->
+            <!-- 1. 코어 스터디 -->
             <div class="app-card">
-                <h3>스마트냉장고 (SmartFridge)</h3>
-                <p>AI 음성 인식 기반 식재료 유통기한 관리 및 재고 추적 애플리케이션.</p>
-                <a href="/sjcompany-web/privacy.html" class="btn">개인정보 처리방침</a>
+                <span class="badge badge-live">Google Play 출시</span>
+                <h3>코어 스터디 (Core Study)</h3>
+                <p>2028 대입 개편안 반영 중·고등 국어·수학 오프라인 개념서 및 통합 학습 플랫폼.</p>
+                <div class="btn-group">
+                    <a href="https://play.google.com/store/apps/details?id=com.sjcompany.corestudy" target="_blank" rel="noopener noreferrer" class="btn-store">Google Play에서 보기</a>
+                    <div class="policy-links">
+                        <a href="https://lsh1028.github.io/corestudy/privacy.html" class="btn-sub">개인정보 처리방침</a>
+                        <a href="https://lsh1028.github.io/corestudy/terms.html" class="btn-sub">이용약관</a>
+                    </div>
+                </div>
             </div>
 
-            <!-- 2. 포그 치킨 -->
+            <!-- 2. 말로 하는 냉장고 (스마트냉장고) -->
             <div class="app-card">
+                <span class="badge badge-live">Google Play 출시</span>
+                <h3>말로 하는 냉장고 (SmartFridge)</h3>
+                <p>AI 음성 인식 기반 식재료 소비기한 관리 및 냉장고 재고 추적 애플리케이션.</p>
+                <div class="btn-group">
+                    <!-- TODO: 실제 스마트냉장고 패키지명(applicationId)으로 교체 필요 -->
+                    <a href="https://play.google.com/store/apps/details?id=com.sjcompany.smartfridge" target="_blank" rel="noopener noreferrer" class="btn-store">Google Play에서 보기</a>
+                    <div class="policy-links">
+                        <a href="/sjcompany-web/privacy.html" class="btn-sub">개인정보 처리방침</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. AI 속 유저 찾기 (포그 치킨) -->
+            <div class="app-card">
+                <span class="badge badge-dev">개발 진행 중</span>
                 <h3>AI 속 유저 찾기 (Fog Chicken)</h3>
                 <p>초·중학생 타겟의 심리 서바이벌. AI 닭 무리 속에 숨은 진짜 유저를 찾아내는 실시간 멀티플레이 게임.</p>
-                <a href="/sjcompany-web/fogchicken-privacy.html" class="btn">개인정보 처리방침</a>
-            </div>
-
-            <!-- 3. 코어 스터디 -->
-            <div class="app-card">
-                <h3>코어 스터디 (Core Study)</h3>
-                <p>학습 몰입도를 극대화하고 목표 달성을 지원하는 체계적인 학습 관리 서비스.</p>
-                <a href="/sjcompany-web/corestudy-privacy.html" class="btn">개인정보 처리방침</a>
+                <div class="btn-group">
+                    <span class="btn-store disabled">출시 준비 중</span>
+                    <div class="policy-links">
+                        <a href="/sjcompany-web/fogchicken-privacy.html" class="btn-sub">개인정보 처리방침</a>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer class="footer">
-        <p>Business Contact: lsh1028m@gmail.com</p>
-        <p>&copy; 2026 SJ Company. All rights reserved.</p>
+        <p>Business Contact: <a href="mailto:lsh1028m@gmail.com">lsh1028m@gmail.com</a></p>
+        <p style="margin-top: 6px;">&copy; 2026 SJ Company. All rights reserved.</p>
     </footer>
 
 </body>
